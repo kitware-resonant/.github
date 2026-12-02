@@ -85,13 +85,6 @@
       "groupName": "mypy and django stubs",
       "groupSlug": "mypy-django-stubs",
     },
-    // watchdog 7 breaks the reloader in Werkzeug <3.2.0. See:
-    // https://github.com/pallets/werkzeug/issues/3342
-    // TODO: Remove this rule once Werkzeug 3.2.0 is released.
-    {
-      "matchPackageNames": ["watchdog"],
-      "allowedVersions": "<7",
-    },
     // Group all non-major @biomejs/biome updates together (npm devDependencies,
     // peerDependencies, and biome.jsonc schema from customManagers:biomeVersions).
     // Matching by package name ensures all three stay in a single PR.
