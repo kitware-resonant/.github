@@ -20,6 +20,20 @@
     "enabled": true,
   },
 
+  // Always update `package-lock.json` with `npm install --package-lock-only`.
+  // Left unset, Renovate does a full install for any `package.json` with a
+  // `file:` or `npm:` dependency, to work around an npm 6 bug which current
+  // npm does not reproduce. See:
+  // https://github.com/npm/cli/issues/1432
+  // The full install leaves `node_modules` in Renovate's clone. When a later
+  // branch in the same run (such as lock file maintenance) deletes the lock
+  // file, npm rebuilds it from `node_modules` instead of the registry, so
+  // versions are not refreshed and `resolved` and `integrity` are dropped. See:
+  // https://github.com/npm/cli/issues/4263
+  // An explicit value also bypasses Renovate's detection of Yarn zero-installs,
+  // which do need a full install, so a repo using those must override this.
+  "skipInstalls": true,
+
   // Separate each major update for individual review.
   "separateMultipleMajor": true,
 
