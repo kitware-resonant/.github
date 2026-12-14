@@ -234,9 +234,9 @@
       "matchUpdateTypes": ["digest"],
       "minimumReleaseAgeBehaviour": "timestamp-optional",
     },
-    // These managers' datasources provide no releaseTimestamp either.
+    // This manager's datasources provide no releaseTimestamp either.
     {
-      "matchManagers": ["copier", "devcontainer"],
+      "matchManagers": ["devcontainer"],
       "minimumReleaseAge": null,
     },
     // Resonant packages are first-party — trust them immediately.
@@ -248,6 +248,8 @@
         "django-s3-file-field",
         "@resonant/biome-config",
         "@resonant/oauth-client",
+        "https://github.com/kitware-resonant/cookiecutter-resonant",
+        "https://github.com/kitware-resonant/resonant-meta-template",
       ],
       "minimumReleaseAge": "0 days",
     },
