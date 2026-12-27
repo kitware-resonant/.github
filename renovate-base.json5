@@ -9,6 +9,29 @@
     "helpers:pinGitHubActionDigestsToSemver",
   ],
 
+  "customManagers": [
+    // Bump the PostgreSQL client in the dev container together with the
+    // `postgres` service images. The `devcontainer` manager only extracts the
+    // `version` option of a few known features (such as `node`), so without
+    // this the `postgres-client` feature stays on an old major. Extracting it
+    // as the `postgres` Docker image puts its update in the same PR as the
+    // images in `docker-compose.yml` and GitHub Actions `services:`.
+    {
+      "customType": "regex",
+      // The optional `.jinja` suffix matches the cookiecutter template.
+      "managerFilePatterns": ["/(^|/)\\.devcontainer/devcontainer\\.json(\\.jinja)?$/"],
+      // `version` must be the first option of the feature.
+      "matchStrings": [
+        "features/postgres-client:[^\"]*\":\\s*\\{\\s*\"version\":\\s*\"?(?<currentValue>\\d+)\"?",
+      ],
+      "depNameTemplate": "postgres",
+      "datasourceTemplate": "docker",
+      // The feature only accepts a major version, and "docker" versioning
+      // keeps that form (`18` becomes `19`, not `19.0`).
+      "versioningTemplate": "docker",
+    },
+  ],
+
   // Wait 3 days before suggesting updates to reduce supply chain risk.
   // Security updates bypass this and are raised immediately.
   // Automatically open a PR when Renovate deprecates config options.
